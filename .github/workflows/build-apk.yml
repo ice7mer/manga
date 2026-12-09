@@ -30,9 +30,8 @@ jobs:
 
       - name: Build APK with Flet
         run: |
-          set -o pipefail
-          yes | flet build apk --project "MangaHtmlReader" --org "com.example.mangahtml"
-
+          flet build apk --yes --project "MangaHtmlReader" --org "com.example.mangahtml"
+          ls -lh build/apk/
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         if: always()
